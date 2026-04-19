@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Creed-to-Commerce Collaboration Compass | BMPA</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --bg:#ffffff;--bg2:#f6f5f2;--bg3:#f0eeea;
+    --text:#1a1a18;--text2:#5a5a56;--text3:#8a8a86;
+    --border:rgba(0,0,0,0.12);--border2:rgba(0,0,0,0.22);
+    --radius:8px;--radius-lg:12px;
+    --green-bg:#EAF3DE;--green-text:#27500A;--green-border:#97C459;
+    --yellow-bg:#FAEEDA;--yellow-text:#633806;--yellow-border:#EF9F27;
+    --red-bg:#FCEBEB;--red-text:#791F1F;--red-border:#F09595;
+    --teal:#0F6E56;--teal-light:#E1F5EE;
+  }
+  @media(prefers-color-scheme:dark){
+    :root{
+      --bg:#1e1e1c;--bg2:#2a2a28;--bg3:#323230;
+      --text:#f0eeea;--text2:#a8a8a4;--text3:#686864;
+      --border:rgba(255,255,255,0.1);--border2:rgba(255,255,255,0.2);
+      --green-bg:#173404;--green-text:#C0DD97;--green-border:#3B6D11;
+      --yellow-bg:#412402;--yellow-text:#FAC775;--yellow-border:#854F0B;
+      --red-bg:#501313;--red-text:#F7C1C1;--red-border:#A32D2D;
+      --teal:#5DCAA5;--teal-light:#04342C;
+    }
+  }
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg3);color:var(--text);min-height:100vh;padding:2rem 1rem}
+  .shell{max-width:700px;margin:0 auto}
+
+  /* HEADER */
+  .site-header{background:var(--bg);border:0.5px solid var(--border);border-radius:var(--radius-lg);padding:1.5rem 1.75rem;margin-bottom:1.5rem}
+  .header-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .header-brand{font-size:11px;font-weight:500;color:var(--teal);letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+  .header-title{font-size:22px;font-weight:600;color:var(--text);line-height:1.3}
+  .header-sub{font-size:13px;color:var(--text2);margin-top:4px}
+  .header-arabic{font-size:13px;color:var(--text3);font-style:italic;margin-top:6px;text-align:right;direction:rtl}
+  .bismillah{font-size:18px;color:var(--text2);margin-bottom:4px;display:block}
+
+  /* PHASE NAV */
+  .phase-nav{display:flex;gap:6px;margin-bottom:1.25rem;flex-wrap:wrap}
+  .phase-btn{font-size:12px;padding:6px 14px;border:0.5px solid var(--border);border-radius:20px;background:transparent;color:var(--text2);cursor:pointer;transition:all .15s;white-space:nowrap}
+  .phase-btn:hover{background:var(--bg2);color:var(--text)}
+  .phase-btn.active{background:var(--bg);color:var(--text);border-color:var(--border2);font-weight:500;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+
+  /* CARDS */
+  .card{background:var(--bg);border:0.5px solid var(--border);border-radius:var(--radius-lg);padding:1.25rem 1.5rem;margin-bottom:12px}
+  .card-sm{background:var(--bg2);border-radius:var(--radius);padding:10px 14px;margin-bottom:10px}
+
+  /* SECTION LABEL */
+  .section-label{font-size:11px;font-weight:600;color:var(--text3);letter-spacing:.07em;text-transform:uppercase;margin-bottom:12px}
+
+  /* FORM ELEMENTS */
+  .meta-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .meta-row:last-child{margin-bottom:0}
+  .meta-label{font-size:13px;color:var(--text2);min-width:130px}
+  .meta-row input[type=text],
+  .meta-row select{flex:1;font-size:13px;padding:7px 10px;border:0.5px solid var(--border);border-radius:var(--radius);background:var(--bg);color:var(--text);outline:none}
+  .meta-row input[type=text]:focus,
+  .meta-row select:focus{border-color:var(--border2)}
+
+  /* PILLARS */
+  .pillar-card{background:var(--bg);border:0.5px solid var(--border);border-radius:var(--radius-lg);padding:1.1rem 1.25rem;margin-bottom:12px}
+  .pillar-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:10px}
+  .pillar-name{font-size:14px;font-weight:600;color:var(--text)}
+  .pillar-arabic{font-size:11px;color:var(--text3);font-style:italic;margin-top:2px}
+  .pillar-desc{font-size:12px;color:var(--text2);margin-top:4px;line-height:1.5}
+  .pillar-score{font-size:22px;font-weight:600;color:var(--text);min-width:30px;text-align:right}
+  .slider-wrap{margin-top:6px}
+  .slider-wrap input[type=range]{width:100%;accent-color:var(--teal);cursor:pointer}
+  .slider-labels{display:flex;justify-content:space-between;margin-top:4px}
+  .slider-labels span{font-size:10px;color:var(--text3);max-width:45%;line-height:1.3}
+  .slider-labels span:last-child{text-align:right}
+  .bar-wrap{height:5px;background:var(--bg3);border-radius:3px;margin-top:8px;overflow:hidden}
+  .bar-fill{height:5px;border-radius:3px;transition:width .3s,background .3s}
+  .flag-pill{display:inline-block;font-size:11px;font-weight:600;padding:3px 9px;border-radius:12px;margin-top:8px;border:0.5px solid transparent}
+  .flag-green{background:var(--green-bg);color:var(--green-text);border-color:var(--green-border)}
+  .flag-yellow{background:var(--yellow-bg);color:var(--yellow-text);border-color:var(--yellow-border)}
+  .flag-red{background:var(--red-bg);color:var(--red-text);border-color:var(--red-border)}
+
+  /* FLAG LEGEND */
+  .flag-legend{display:flex;gap:14px;margin-bottom:16px;flex-wrap:wrap}
+  .legend-item{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--text2)}
+  .legend-dot{width:9px;height:9px;border-radius:50%}
+  .dot-g{background:#639922}.dot-y{background:#BA7517}.dot-r{background:#E24B4A}
+
+  /* RESULT */
+  .result-card{border-radius:var(--radius-lg);padding:1.25rem 1.5rem;margin-bottom:1rem;border:0.5px solid}
+  .result-proceed{background:var(--green-bg);border-color:var(--green-border)}
+  .result-probe{background:var(--yellow-bg);border-color:var(--yellow-border)}
+  .result-pause{background:var(--yellow-bg);border-color:var(--yellow-border)}
+  .result-part{background:var(--red-bg);border-color:var(--red-border)}
+  .result-title{font-size:20px;font-weight:700;margin-bottom:5px}
+  .result-proceed .result-title,.result-proceed .result-sub{color:var(--green-text)}
+  .result-probe .result-title,.result-probe .result-sub,.result-pause .result-title,.result-pause .result-sub{color:var(--yellow-text)}
+  .result-part .result-title,.result-part .result-sub{color:var(--red-text)}
+  .result-sub{font-size:13px;line-height:1.6;margin-bottom:10px}
+  .result-ayah{font-size:12px;font-style:italic;border-top:0.5px solid rgba(0,0,0,.1);padding-top:9px;margin-top:2px;opacity:.85}
+  .result-proceed .result-ayah,.result-probe .result-ayah,.result-pause .result-ayah,.result-part .result-ayah{color:inherit}
+
+  /* KPI GRID */
+  .kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:1.25rem}
+  @media(max-width:480px){.kpi-grid{grid-template-columns:repeat(2,1fr)}}
+  .kpi{background:var(--bg2);border-radius:var(--radius);padding:10px;text-align:center}
+  .kpi-val{font-size:22px;font-weight:600;color:var(--text)}
+  .kpi-label{font-size:11px;color:var(--text2);margin-top:2px}
+
+  /* PRINCIPLES */
+  .principle-row{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-bottom:0.5px solid var(--border)}
+  .principle-row:last-child{border-bottom:none}
+  .p-icon{font-size:16px;min-width:24px;color:var(--teal)}
+  .p-name{font-size:13px;font-weight:600;color:var(--text);margin-bottom:3px}
+  .p-desc{font-size:12px;color:var(--text2);line-height:1.6}
+
+  /* JOURNAL */
+  .notes-area{width:100%;font-size:13px;padding:10px 12px;border:0.5px solid var(--border);border-radius:var(--radius);background:var(--bg);color:var(--text);resize:vertical;min-height:90px;font-family:inherit;line-height:1.6;outline:none}
+  .notes-area:focus{border-color:var(--border2)}
+  .saved-item{background:var(--bg2);border-radius:var(--radius);padding:11px 14px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .saved-name{font-size:13px;font-weight:600;color:var(--text)}
+  .saved-meta{font-size:11px;color:var(--text2);margin-top:2px}
+  .saved-note{font-size:11px;color:var(--text3);margin-top:4px;max-width:380px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .saved-verdict{font-size:11px;font-weight:600;padding:3px 9px;border-radius:12px;white-space:nowrap;flex-shrink:0}
+
+  /* BUTTONS */
+  .nav-row{display:flex;gap:10px;margin-top:1.5rem;flex-wrap:wrap}
+  .btn{font-size:13px;padding:8px 20px;border:0.5px solid var(--border2);border-radius:var(--radius);background:transparent;color:var(--text);cursor:pointer;transition:all .15s;font-family:inherit}
+  .btn:hover{background:var(--bg2)}
+  .btn-accent{background:var(--bg2);font-weight:600}
+  .btn-accent:hover{background:var(--bg3)}
+
+  /* PHASE VISIBILITY */
+  .phase{display:none}
+  .phase.visible{display:block}
+
+  /* HIGHLIGHT */
+  .highlight{color:var(--teal);font-weight:600}
+
+  /* FOOTER */
+  .site-footer{text-align:center;font-size:11px;color:var(--text3);margin-top:2rem;padding-top:1rem;border-top:0.5px solid var(--border)}
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <!-- HEADER -->
+  <div class="site-header">
+    <div class="header-brand">The Balanced Middle Path Academy · Creed-to-Commerce</div>
+    <div class="header-top">
+      <div>
+        <div class="header-title">Collaboration Compass</div>
+        <div class="header-sub">A discernment tool for Muslim professional partnerships</div>
+      </div>
+      <div style="text-align:right">
+        <span class="bismillah">بِسْمِ اللهِ</span>
+        <div class="header-arabic">استشارة قبل الالتزام</div>
+        <div style="font-size:10px;color:var(--text3);margin-top:2px">Istishara before commitment</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHASE NAV -->
+  <div class="phase-nav">
+    <button class="phase-btn active" onclick="goPhase(0)">1 · Profile</button>
+    <button class="phase-btn" onclick="goPhase(1)">2 · Assess</button>
+    <button class="phase-btn" onclick="goPhase(2)">3 · Decision</button>
+    <button class="phase-btn" onclick="goPhase(3)">4 · Principles</button>
+    <button class="phase-btn" onclick="goPhase(4)">5 · Journal</button>
+  </div>
+
+  <!-- PHASE 1: PROFILE -->
+  <div class="phase visible" id="phase-0">
+    <div class="section-label">Collaboration Profile</div>
+    <div class="card">
+      <div class="meta-row">
+        <span class="meta-label">Brother / Sister</span>
+        <input type="text" id="name-field" placeholder="Name or identifier (private)">
+      </div>
+      <div class="meta-row">
+        <span class="meta-label">Project type</span>
+        <select id="proj-type">
+          <option value="">Select...</option>
+          <option>Real estate investment</option>
+          <option>Digital product / content</option>
+          <option>Education / training</option>
+          <option>Business consulting</option>
+          <option>Dawah / community work</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="meta-row">
+        <span class="meta-label">Relationship length</span>
+        <select id="rel-length">
+          <option value="">Select...</option>
+          <option>New (under 1 year)</option>
+          <option>Established (1–3 years)</option>
+          <option>Long-standing (3+ years)</option>
+        </select>
+      </div>
+      <div class="meta-row">
+        <span class="meta-label">Who initiated?</span>
+        <select id="initiated-by">
+          <option value="">Select...</option>
+          <option>They approached me</option>
+          <option>I approached them</option>
+          <option>Mutual / organic</option>
+        </select>
+      </div>
+    </div>
+    <div class="card-sm" style="font-size:12px;color:var(--text2);line-height:1.6">
+      <strong style="color:var(--text)">How to use this tool:</strong> Fill in the profile above, then rate the five Islamic-professional pillars on the next screen. The decision engine will recommend one of four paths — Proceed, Probe, Pause, or Part Ways — grounded in Quranic ayat and scholarly principles.
+    </div>
+    <div class="nav-row">
+      <button class="btn btn-accent" onclick="goPhase(1)">Begin Assessment →</button>
+    </div>
+  </div>
+
+  <!-- PHASE 2: ASSESS -->
+  <div class="phase" id="phase-1">
+    <div class="section-label">Five Pillars of Discernment</div>
+    <div class="flag-legend">
+      <div class="legend-item"><div class="legend-dot dot-g"></div> Green flag (7–10)</div>
+      <div class="legend-item"><div class="legend-dot dot-y"></div> Yellow flag (4–6)</div>
+      <div class="legend-item"><div class="legend-dot dot-r"></div> Red flag (1–3)</div>
+    </div>
+    <div id="pillars-container"></div>
+    <div class="nav-row">
+      <button class="btn" onclick="goPhase(0)">← Back</button>
+      <button class="btn btn-accent" onclick="calcResult()">See Decision →</button>
+    </div>
+  </div>
+
+  <!-- PHASE 3: DECISION -->
+  <div class="phase" id="phase-2">
+    <div class="section-label">Decision Engine</div>
+    <div id="result-area"></div>
+    <div id="action-steps"></div>
+    <div class="nav-row">
+      <button class="btn" onclick="goPhase(1)">← Revise</button>
+      <button class="btn btn-accent" onclick="goPhase(3)">Islamic Principles →</button>
+      <button class="btn" onclick="saveRecord()">Save to Journal</button>
+    </div>
+  </div>
+
+  <!-- PHASE 4: PRINCIPLES -->
+  <div class="phase" id="phase-3">
+    <div class="section-label">Islamic Framework for This Decision</div>
+    <div id="principles-area"></div>
+    <div class="nav-row">
+      <button class="btn" onclick="goPhase(2)">← Decision</button>
+      <button class="btn btn-accent" onclick="goPhase(4)">Journal →</button>
+    </div>
+  </div>
+
+  <!-- PHASE 5: JOURNAL -->
+  <div class="phase" id="phase-4">
+    <div class="section-label">Discernment Journal</div>
+    <div class="card">
+      <div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:4px">Reflection notes</div>
+      <div style="font-size:12px;color:var(--text2);margin-bottom:8px;line-height:1.6">What did you observe? What patterns are emerging? What would you advise your future self?</div>
+      <textarea class="notes-area" id="notes-field" placeholder="Write your reflections here — only you can see this..."></textarea>
+    </div>
+    <div id="saved-list">
+      <div class="section-label" style="margin-top:1rem;margin-bottom:10px">Saved Records</div>
+      <p style="font-size:12px;color:var(--text3)" id="no-saved-msg">No records saved yet. Complete an assessment and tap "Save to Journal."</p>
+    </div>
+    <div class="nav-row">
+      <button class="btn" onclick="goPhase(3)">← Principles</button>
+      <button class="btn btn-accent" onclick="startNew()">+ New Assessment</button>
+    </div>
+  </div>
+
+  <div class="site-footer">
+    &copy; 2025 The Balanced Middle Path Academy, LLC &nbsp;·&nbsp; Creed-to-Commerce™ &nbsp;·&nbsp; All rights reserved
+  </div>
+
+</div><!-- /shell -->
+
+<script>
+const pillars=[
+  {
+    id:'amanah',
+    name:'Amanah — Trustworthiness',
+    arabic:'أمانة',
+    desc:'Do they follow through on commitments? Does their word consistently match their action?',
+    low:'Broken promises, no follow-up',
+    high:'Consistent; word matches action'
+  },
+  {
+    id:'clarity',
+    name:'Communication Clarity',
+    arabic:'بيان',
+    desc:'Are they specific about scope, expected benefits, roles, and deliverables? Do they share data proactively?',
+    low:'Vague, deflects direct questions',
+    high:'Clear, data-sharing, proactive'
+  },
+  {
+    id:'reciprocity',
+    name:'Reciprocity of Effort',
+    arabic:'تعاون',
+    desc:'Is the investment of time, research, and work reasonably balanced between both parties?',
+    low:'One-sided; you carry the load',
+    high:'Mutual contribution and effort'
+  },
+  {
+    id:'tawakkul',
+    name:'Active Tawakkul Balance',
+    arabic:'توكل فعّال',
+    desc:'Do they balance sincere reliance on Allah with tangible, disciplined action? Or does tawakkul slide into passivity?',
+    low:'Passive; "Insha\'Allah" without action',
+    high:'Dua + structured follow-through'
+  },
+  {
+    id:'shura',
+    name:'Shura — Consultative Spirit',
+    arabic:'شورى',
+    desc:'Are they genuinely open to your expertise, data, frameworks, and professional input?',
+    low:'Dismissive, not receptive to input',
+    high:'Welcomes expertise, engages fully'
+  }
+];
+
+let scores={amanah:5,clarity:5,reciprocity:5,tawakkul:5,shura:5};
+let savedRecords=[];
+let currentVerdict='';
+let currentAvg=0;
+
+function buildPillars(){
+  const c=document.getElementById('pillars-container');
+  c.innerHTML='';
+  pillars.forEach(p=>{
+    const v=scores[p.id];
+    const flagClass=v>=7?'flag-green':v>=4?'flag-yellow':'flag-red';
+    const flagText=v>=7?'Green flag — proceed':v>=4?'Yellow flag — probe':'Red flag — caution';
+    const barColor=v>=7?'#639922':v>=4?'#BA7517':'#E24B4A';
+    c.innerHTML+=`<div class="pillar-card">
+      <div class="pillar-top">
+        <div>
+          <div class="pillar-name">${p.name}</div>
+          <div class="pillar-arabic">${p.arabic}</div>
+          <div class="pillar-desc">${p.desc}</div>
+        </div>
+        <div class="pillar-score" id="score-${p.id}">${v}</div>
+      </div>
+      <div class="slider-wrap">
+        <input type="range" min="1" max="10" step="1" value="${v}" oninput="updateScore('${p.id}',this.value)">
+        <div class="slider-labels"><span>${p.low}</span><span>${p.high}</span></div>
+      </div>
+      <div class="bar-wrap"><div class="bar-fill" id="bar-${p.id}" style="width:${v*10}%;background:${barColor}"></div></div>
+      <span class="flag-pill ${flagClass}" id="flag-${p.id}">${flagText}</span>
+    </div>`;
+  });
+}
+
+function updateScore(id,val){
+  val=parseInt(val);
+  scores[id]=val;
+  document.getElementById('score-'+id).textContent=val;
+  const b=document.getElementById('bar-'+id);
+  b.style.width=(val*10)+'%';
+  b.style.background=val>=7?'#639922':val>=4?'#BA7517':'#E24B4A';
+  const f=document.getElementById('flag-'+id);
+  if(val>=7){f.className='flag-pill flag-green';f.textContent='Green flag — proceed';}
+  else if(val>=4){f.className='flag-pill flag-yellow';f.textContent='Yellow flag — probe';}
+  else{f.className='flag-pill flag-red';f.textContent='Red flag — caution';}
+}
+
+function calcResult(){
+  const vals=Object.values(scores);
+  const total=vals.reduce((a,b)=>a+b,0);
+  const avg=total/5;
+  currentAvg=avg;
+  const reds=vals.filter(v=>v<=3).length;
+  const yellows=vals.filter(v=>v>=4&&v<=6).length;
+  const greens=vals.filter(v=>v>=7).length;
+
+  let verdict,cls,sub,ayah,steps;
+
+  if(avg>=7.5&&reds===0){
+    verdict='Proceed with Confidence';
+    cls='result-proceed';
+    sub='The five pillars show strong alignment across character, communication, and working style. Formalize this collaboration with clear milestones, written agreements, and a 30-day review checkpoint.';
+    ayah='"And cooperate in righteousness and piety, and do not cooperate in sin and aggression." — Al-Ma\'idah 5:2';
+    steps=[
+      'Draft a written MOU: roles, deliverables, timelines, and revenue split',
+      'Agree on a data-sharing protocol before any work begins',
+      'Set a 30-day progress checkpoint with measurable deliverables',
+      'Perform istikhara before signing anything legally binding',
+      'Define exit conditions clearly at the outset — this is sunnah, not pessimism'
+    ];
+  } else if(avg>=5.5&&reds<=1){
+    verdict='Probe — Re-engage with Conditions';
+    cls='result-probe';
+    sub='There is genuine potential here, but specific gaps require a structured conversation before you commit further resources. Set one clear condition and observe whether they meet it.';
+    ayah='"Consult them in the matter, and when you have decided, put your trust in Allah." — Aal Imran 3:159';
+    steps=[
+      'Identify your lowest-scoring pillar — that is the conversation to initiate',
+      'Request one concrete deliverable from them before contributing more work',
+      'Frame it professionally: "For me to move forward, I need X by [date]"',
+      'Set a 7-day response window — reasonable, not aggressive',
+      'If they meet the condition, revisit this assessment. If not, move to Pause.'
+    ];
+  } else if(avg>=4&&reds<=2){
+    verdict='Pause — Set a Deadline and Protect Your Time';
+    cls='result-pause';
+    sub='Multiple yellow flags indicate a structural pattern, not an isolated incident. Your time and your frameworks are amanah. Stop investing until they demonstrate reciprocal commitment. Their next move — not yours — should decide the path forward.';
+    ayah='"Indeed, Allah does not waste the reward of those who do good." — At-Tawbah 9:120';
+    steps=[
+      'Do not share additional research, apps, or frameworks at this stage',
+      'Send one clear, respectful message stating exactly what you need from them',
+      'Set an internal personal deadline: 14–21 days',
+      'If there is no substantive response, proceed to Part Ways with Adab',
+      'Document everything in the Journal — patterns become visible over time'
+    ];
+  } else {
+    verdict='Part Ways — With Adab and Clarity';
+    cls='result-part';
+    sub='The pattern across multiple pillars reflects a structural mismatch — not necessarily bad character, but incompatible working styles and expectations. The most dignified path is a graceful exit that preserves the brotherhood while ending the business engagement.';
+    ayah='"And do not consume one another\'s wealth unjustly or send it in bribery to rulers..." — Al-Baqarah 2:188';
+    steps=[
+      'Exit with a brief, warm, professional message — no detailed explanation required',
+      'Do not share further proprietary frameworks, apps, or research',
+      'Preserve the personal relationship; separate it cleanly from the business',
+      'Make istikhara and move forward without resentment — this is a protected decision',
+      'Use the Journal to record what you learned for future discernment'
+    ];
+  }
+
+  currentVerdict=verdict;
+  const name=document.getElementById('name-field').value||'This collaborator';
+
+  document.getElementById('result-area').innerHTML=`
+    <div class="result-card ${cls}">
+      <div class="result-title">${verdict}</div>
+      <div class="result-sub">${sub}</div>
+      <div class="result-ayah">${ayah}</div>
+    </div>
+    <div class="kpi-grid">
+      <div class="kpi"><div class="kpi-val">${avg.toFixed(1)}</div><div class="kpi-label">Avg score / 10</div></div>
+      <div class="kpi"><div class="kpi-val" style="color:#E24B4A">${reds}</div><div class="kpi-label">Red flags</div></div>
+      <div class="kpi"><div class="kpi-val" style="color:#BA7517">${yellows}</div><div class="kpi-label">Yellow flags</div></div>
+      <div class="kpi"><div class="kpi-val" style="color:#639922">${greens}</div><div class="kpi-label">Green flags</div></div>
+    </div>`;
+
+  const lowest=pillars.slice().sort((a,b)=>scores[a.id]-scores[b.id])[0];
+  document.getElementById('action-steps').innerHTML=`
+    <div class="card">
+      <div class="section-label" style="margin-bottom:12px">Recommended next steps</div>
+      ${steps.map((s,i)=>`<div class="principle-row">
+        <div class="p-icon">${i+1}.</div>
+        <div><div class="p-desc" style="font-size:13px;color:var(--text)">${s}</div></div>
+      </div>`).join('')}
+      <div style="margin-top:12px;padding-top:10px;border-top:0.5px solid var(--border);font-size:12px;color:var(--text2)">
+        Lowest-scoring pillar: <span class="highlight">${lowest.name}</span> — ${scores[lowest.id]}/10. This is the primary friction point to address.
+      </div>
+    </div>`;
+
+  goPhase(2);
+}
+
+function buildPrinciples(){
+  const lowestPillar=pillars.slice().sort((a,b)=>scores[a.id]-scores[b.id])[0];
+
+  const principles=[
+    {
+      icon:'◈',
+      name:'Amanah (أمانة) — Trust precedes capability',
+      desc:'Ibn Taymiyyah taught that a leader\'s first qualification is amanah before competence. If trustworthiness is absent, capability becomes a liability rather than an asset. Apply this standard to every potential collaborator — and to yourself.'
+    },
+    {
+      icon:'◈',
+      name:'Istishara (استشارة) — Structured consultation',
+      desc:'Shura is not informal conversation. It is the disciplined presentation of evidence with a commitment to act on sound reasoning. Your framework-and-data approach to partnership is not overcaution — it is living sunnah.'
+    },
+    {
+      icon:'◈',
+      name:'Active Tawakkul — Action is the vehicle of reliance',
+      desc:'Imam Ibn al-Qayyim distinguished between tawakkul al-mufawwidh (passive surrender) and tawakkul al-mutawakkil (action + reliance on Allah). The second is praiseworthy. The first is negligence dressed as piety — a critical discernment for evaluating partners.'
+    },
+    {
+      icon:'◈',
+      name:'Your time as amanah',
+      desc:'Your research, frameworks, and intellectual work are not just professional assets — they are a trust toward your clients, your family, and the sadaqah jariyah you are building through BMPA. Giving them freely to passive partners is a misuse of that trust.'
+    },
+    {
+      icon:'◈',
+      name:'Graceful exit as ihsan',
+      desc:'Parting ways with adab is an act of excellence. The Prophet ﷺ never burned bridges; he withdrew from unproductive engagements with dignity and clarity. A clean exit preserves the brotherhood and protects your future.'
+    },
+    {
+      icon:'◈',
+      name:'Ibn \'Uthaymeen on contractual clarity',
+      desc:'Scholars of the Hanbali school — including Ibn \'Uthaymeen — emphasized that written agreements (not verbal gentlemen\'s agreements) are the sunnah of commercial partnerships. Ambiguity is not humility; it is a seed of future dispute.'
+    }
+  ];
+
+  document.getElementById('principles-area').innerHTML=`
+    <div class="card-sm" style="margin-bottom:14px;font-size:13px;color:var(--text2);line-height:1.6">
+      Your lowest-scoring pillar — <span class="highlight">${lowestPillar.name} (${scores[lowestPillar.id]}/10)</span> — is the lens through which to read these principles. Let them inform your conversation, your letter, or your exit.
+    </div>
+    <div class="card">
+      ${principles.map(p=>`<div class="principle-row">
+        <div class="p-icon">${p.icon}</div>
+        <div>
+          <div class="p-name">${p.name}</div>
+          <div class="p-desc">${p.desc}</div>
+        </div>
+      </div>`).join('')}
+    </div>`;
+}
+
+function saveRecord(){
+  const name=document.getElementById('name-field').value||'Unnamed collaborator';
+  const proj=document.getElementById('proj-type').value||'Unspecified';
+  const rel=document.getElementById('rel-length').value||'';
+  const notes=document.getElementById('notes-field').value;
+  const avg=currentAvg.toFixed(1);
+  const date=new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});
+  savedRecords.push({name,proj,rel,verdict:currentVerdict,avg,date,notes,scores:{...scores}});
+  renderSaved();
+  goPhase(4);
+}
+
+function renderSaved(){
+  const container=document.getElementById('saved-list');
+  const msg=document.getElementById('no-saved-msg');
+  if(savedRecords.length===0){
+    if(msg) msg.style.display='block';
+    return;
+  }
+  if(msg) msg.style.display='none';
+  const items=savedRecords.map((r,i)=>{
+    const cls=r.verdict.includes('Proceed')?'flag-green':r.verdict.includes('Part')?'flag-red':'flag-yellow';
+    const label=r.verdict.split('—')[0].trim().split(' ').slice(0,2).join(' ');
+    return `<div class="saved-item">
+      <div style="flex:1;min-width:0">
+        <div class="saved-name">${r.name}</div>
+        <div class="saved-meta">${r.proj}${r.rel?' · '+r.rel:''} · ${r.date} · Score ${r.avg}/10</div>
+        ${r.notes?`<div class="saved-note">${r.notes}</div>`:''}
+      </div>
+      <span class="saved-verdict flag-pill ${cls}">${label}</span>
+    </div>`;
+  }).join('');
+  container.innerHTML=`<div class="section-label" style="margin-bottom:10px">Saved Records (session only)</div>${items}
+    <p style="font-size:11px;color:var(--text3);margin-top:8px">Records are saved for this browser session. Print or screenshot to preserve them.</p>`;
+}
+
+function startNew(){
+  document.getElementById('name-field').value='';
+  document.getElementById('proj-type').value='';
+  document.getElementById('rel-length').value='';
+  document.getElementById('initiated-by').value='';
+  document.getElementById('notes-field').value='';
+  scores={amanah:5,clarity:5,reciprocity:5,tawakkul:5,shura:5};
+  currentVerdict='';
+  currentAvg=0;
+  buildPillars();
+  goPhase(0);
+}
+
+function goPhase(n){
+  document.querySelectorAll('.phase').forEach((p,i)=>p.classList.toggle('visible',i===n));
+  document.querySelectorAll('.phase-btn').forEach((b,i)=>b.classList.toggle('active',i===n));
+  if(n===1) buildPillars();
+  if(n===3) buildPrinciples();
+  if(n===4) renderSaved();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+buildPillars();
+</script>
+</body>
+</html>
